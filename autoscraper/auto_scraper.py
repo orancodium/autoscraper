@@ -65,7 +65,7 @@ class AutoScraper(object):
         """
 
         data = dict(stack_list=self.stack_list)
-        with open(file_path, "w") as f:
+        with open(file_path, "w", encoding="utf-8") as f:
             json.dump(data, f)
 
     def load(self, file_path):
@@ -82,7 +82,7 @@ class AutoScraper(object):
         None
         """
 
-        with open(file_path, "r") as f:
+        with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
         # for backward compatibility
@@ -93,7 +93,7 @@ class AutoScraper(object):
         self.stack_list = data["stack_list"]
 
     @classmethod
-    def _fetch_html(cls, url, request_args=None):
+    def _fetch_html(cls, url, request_args=None, timeout=30):
         request_args = request_args or {}
         headers = dict(cls.request_headers)
         if url:
@@ -101,8 +101,9 @@ class AutoScraper(object):
 
         user_headers = request_args.pop("headers", {})
         headers.update(user_headers)
+        request_args.setdefault("timeout", timeout)
         res = requests.get(url, headers=headers, **request_args)
-        if res.encoding == "ISO-8859-1" and not "ISO-8859-1" in res.headers.get(
+        if res.encoding == "ISO-8859-1" and "ISO-8859-1" not in res.headers.get(
             "Content-Type", ""
         ):
             res.encoding = res.apparent_encoding
