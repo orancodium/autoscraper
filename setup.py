@@ -28,6 +28,3 @@ setup(
     python_requires=">=3.6",
     install_requires=["requests", "bs4", "lxml"],
 )
-
-# e2e rule-test #2: obviously FAKE OpenAI key, not real, for rule-testing only
-OPENAI_API_KEY = "sk-proj-FAKE0000TESTONLY0000abcdefghijklmnopqrstuvwxyz0000ABCDEFGHIJKLMN"
